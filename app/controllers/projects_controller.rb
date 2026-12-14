@@ -16,8 +16,7 @@ class ProjectsController < ApplicationController
     @start_date, @end_date = extract_timeframe
     @short_listed = params[:short_list]
 
-    all_chapters = export_all?
-    projects = all_chapters ? Project.all : @chapter.projects
+    projects = export_all? ? Project.all : @chapter.projects
     project_filter = ProjectFilter.new(projects).during(@start_date, @end_date)
 
     # Only display projects that do not require human review
@@ -55,7 +54,7 @@ class ProjectsController < ApplicationController
         send_file_headers! filename: export_filename(:md), type: "text/markdown"
         # Keep Rack::ETag from buffering the full download.
         headers["Last-Modified"] = Time.current.httpdate
-        scope = all_chapters ? "All chapters" : @chapter.name
+        scope = export_all? ? "All chapters" : @chapter.name
         filters = { scope: scope, start_date: @start_date, end_date: @end_date, query: @q,
                     shortlisted: @short_listed, funded: params[:funded] }
         self.response_body = ProjectMarkdownExport.new(project_filter.result, view_context, filters).each
