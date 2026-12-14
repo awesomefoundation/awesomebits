@@ -1,3 +1,4 @@
+# Keep Markdown labels in English for reusable LLM prompts across locales. Preserve submitted text verbatim.
 class ProjectMarkdownExport
   def initialize(projects, view, filters)
     @projects = projects

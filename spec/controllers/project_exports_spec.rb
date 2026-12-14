@@ -96,6 +96,12 @@ describe ProjectsController, "project exports" do
       expect(body).not_to include("Start date:", "End date:", "Search:", "Funded only", "My shortlist", "Review URL:")
     end
 
+    it "keeps labels in English and preserves submitted text across locales" do
+      FactoryBot.create(:project, about_project: "Un jardín comunitario", extra_question_1: "¿Dónde?", extra_answer_1: "En Madrid")
+      body = download(:md, locale: "es", export_all: true)
+      expect(body).to include("Scope: All chapters", "About the project", "Un jardín comunitario", "¿Dónde?", "En Madrid")
+    end
+
     it "lists only the supplied filters under the heading" do
       body = download(:md, export_all: true, start: "2024-03-10", end: "", q: "  Arts & crafts  ",
         funded: "1", short_list: "on")

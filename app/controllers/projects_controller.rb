@@ -54,8 +54,8 @@ class ProjectsController < ApplicationController
         send_file_headers! filename: export_filename(:md), type: "text/markdown"
         # Keep Rack::ETag from buffering the full download.
         headers["Last-Modified"] = Time.current.httpdate
-        scope = export_all? ? "All chapters" : @chapter.name
-        filters = { scope: scope, start_date: @start_date, end_date: @end_date, query: @q,
+        filters = { chapter_name: export_all? ? nil : @chapter.name,
+                    start_date: @start_date, end_date: @end_date, query: @q,
                     shortlisted: @short_listed, funded: params[:funded] }
         self.response_body = ProjectMarkdownExport.new(project_filter.result, view_context, filters).each
       end
