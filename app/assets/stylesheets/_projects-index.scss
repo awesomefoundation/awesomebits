@@ -202,11 +202,41 @@ body.projects-index {
   }
 
   .exports {
+    display: flow-root;
     text-align: right;
     margin-bottom: 20px;
     font-size: 0.8em;
-    @media all and (max-width: $maximum-width) {
-      display: none;
+
+    .export-formats {
+      float: right;
+      margin-left: 0.35em;
+    }
+
+    summary {
+      display: inline-block;
+      cursor: pointer;
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+
+      &::before {
+        content: "";
+        display: inline-block;
+        border: 0.35em solid transparent;
+        border-left-color: currentColor;
+        margin-right: 0.1em;
+      }
+    }
+
+    details[open] summary::before {
+      transform: rotate(90deg);
+      transform-origin: 25% 50%;
+    }
+
+    details > div {
+      clear: both;
+      padding-top: 0.5em;
     }
   }
 

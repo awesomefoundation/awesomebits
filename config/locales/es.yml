@@ -192,7 +192,7 @@ es:
         one: "%{count} Proyecto para %{name}"
         other: "%{count} Proyectos para %{name}"
       export-projects: Exportación filtrada
-      export-all-projects: Exportar todo desde el intervalo de fechas
+      export-all-projects: Exportar resultados filtrados de todos los capítulos
     show:
       back-to: 'Regreso a <a href="%{url}">%{name}</a>'
   emails:

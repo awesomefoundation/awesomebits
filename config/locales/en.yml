@@ -223,8 +223,8 @@ en:
       title:
         one: "%{count} Project for %{name}"
         other: "%{count} Projects for %{name}"
-      export-projects: Export Filtered
-      export-all-projects: Export All From Date Range
+      export-projects: Export filtered
+      export-all-projects: Export filtered for all chapters
       held-for-review:
         one: "%{count} project held for review"
         other: "%{count} projects held for review"

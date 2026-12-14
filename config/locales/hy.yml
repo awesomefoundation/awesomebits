@@ -181,7 +181,7 @@
         one: "%{count} նախագիծ %{name} համար"
         other: "%{count} նախագիծ %{name} համար"
       export-projects: Արտահանել զտվածը
-      export-all-projects: Արտահանել նշված ամսաթվի շրջանակից
+      export-all-projects: Արտահանել բոլոր մասնաճյուղերի զտված արդյունքները
     show:
       back-to: 'Ետ դեպի <a href="%{url}">%{name}</a>'
   emails:

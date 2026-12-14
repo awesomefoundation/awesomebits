@@ -162,7 +162,7 @@ ru:
         one: "%{count} Проект в %{name}"
         other: "%{count} Проекты в %{name}"
       export-projects: Экспортировать отфильтрованные
-      export-all-projects: Экспортировать всё в указанном периоде
+      export-all-projects: Экспортировать отфильтрованные заявки всех разделов
     show:
       back-to: 'Назад к <a href="%{url}">%{name}</a>'
   emails:

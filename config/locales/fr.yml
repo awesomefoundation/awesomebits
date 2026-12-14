@@ -180,7 +180,7 @@ fr:
         one: "%{count} Projet pour %{name}"
         other: "%{count} Projets pour %{name}"
       export-projects: Exporter le filtre
-      export-all-projects: Exporter toute la période
+      export-all-projects: Exporter les résultats filtrés de toutes les branches
     show:
       back-to: 'Retour à <a href="%{url}">%{name}</a>'
   emails:

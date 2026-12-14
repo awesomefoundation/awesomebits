@@ -224,7 +224,7 @@ nl:
         one: "%{count} Project voor %{name}"
         other: "%{count} Projecten voor %{name}"
       export-projects: Exporteer Gefilterd
-      export-all-projects: Exporteer Alles uit Datumbereik
+      export-all-projects: Gefilterde resultaten van alle chapters exporteren
       held-for-review:
         one: "%{count} project wacht op beoordeling"
         other: "%{count} projecten wachten op beoordeling"
