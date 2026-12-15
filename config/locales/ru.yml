@@ -161,6 +161,8 @@ ru:
       title:
         one: "%{count} Проект в %{name}"
         other: "%{count} Проекты в %{name}"
+      csv: CSV
+      markdown: Markdown
       export-projects: Экспортировать отфильтрованные
       export-all-projects: Экспортировать отфильтрованные заявки всех разделов
     show:

@@ -180,6 +180,8 @@
       title:
         one: "%{count} նախագիծ %{name} համար"
         other: "%{count} նախագիծ %{name} համար"
+      csv: CSV
+      markdown: Markdown
       export-projects: Արտահանել զտվածը
       export-all-projects: Արտահանել բոլոր մասնաճյուղերի զտված արդյունքները
     show:

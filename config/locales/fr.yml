@@ -179,6 +179,8 @@ fr:
       title:
         one: "%{count} Projet pour %{name}"
         other: "%{count} Projets pour %{name}"
+      csv: CSV
+      markdown: Markdown
       export-projects: Exporter le filtre
       export-all-projects: Exporter les résultats filtrés de toutes les branches
     show:

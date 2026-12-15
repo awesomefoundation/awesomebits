@@ -223,6 +223,8 @@ nl:
       title:
         one: "%{count} Project voor %{name}"
         other: "%{count} Projecten voor %{name}"
+      csv: CSV
+      markdown: Markdown
       export-projects: Exporteer Gefilterd
       export-all-projects: Gefilterde resultaten van alle chapters exporteren
       held-for-review:

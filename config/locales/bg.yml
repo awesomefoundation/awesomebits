@@ -179,6 +179,8 @@ bg:
       title:
         one: "%{count} Проект за %{name}"
         other: "%{count} Проекти за %{name}"
+      csv: CSV
+      markdown: Markdown
       export-projects: Експортирай Филтрирани
       export-all-projects: Експортирай филтрираните за всички епизоди
     show:

@@ -67,16 +67,16 @@
   <% filters = params.permit(:start, :end, :short_list, :funded, :q).to_h %>
   <div class="exports">
     <span class="export-formats" role="group" aria-label="<%= t(".export-projects") %>">
-      <%= link_to "CSV", chapter_projects_path(@chapter, format: :csv, **filters) %> |
-      <%= link_to "Markdown", chapter_projects_path(@chapter, format: :md, **filters) %>
+      <%= link_to t(".csv"), chapter_projects_path(@chapter, format: :csv, **filters) %> |
+      <%= link_to t(".markdown"), chapter_projects_path(@chapter, format: :md, **filters) %>
     </span>
     <% if current_user.admin? %>
       <details>
         <summary title="<%= t(".export-all-projects") %>"><%= t(".export-projects") %>:</summary>
         <div role="group" aria-label="<%= t(".export-all-projects") %>">
           <%= t(".export-all-projects") %>:
-          <%= link_to "CSV", chapter_projects_path(@chapter, format: :csv, export_all: true, **filters) %> |
-          <%= link_to "Markdown", chapter_projects_path(@chapter, format: :md, export_all: true, **filters) %>
+          <%= link_to t(".csv"), chapter_projects_path(@chapter, format: :csv, export_all: true, **filters) %> |
+          <%= link_to t(".markdown"), chapter_projects_path(@chapter, format: :md, export_all: true, **filters) %>
         </div>
       </details>
     <% else %>
