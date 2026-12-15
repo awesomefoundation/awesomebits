@@ -64,12 +64,25 @@
     </form>
   </section>
 
-  <p class="exports">
-    <%= link_to t('.export-projects'), params.permit!.merge(format: :csv, only_path: true) %>
+  <% filters = params.permit(:start, :end, :short_list, :funded, :q).to_h %>
+  <div class="exports">
+    <span class="export-formats" role="group" aria-label="<%= t(".export-projects") %>">
+      <%= link_to t(".csv"), chapter_projects_path(@chapter, format: :csv, **filters) %> |
+      <%= link_to t(".markdown"), chapter_projects_path(@chapter, format: :md, **filters) %>
+    </span>
     <% if current_user.admin? %>
-      | <%= link_to t('.export-all-projects'), params.permit!.merge(format: :csv, export_all: true, only_path: true) %>
+      <details>
+        <summary title="<%= t(".export-all-projects") %>"><%= t(".export-projects") %>:</summary>
+        <div role="group" aria-label="<%= t(".export-all-projects") %>">
+          <%= t(".export-all-projects") %>:
+          <%= link_to t(".csv"), chapter_projects_path(@chapter, format: :csv, export_all: true, **filters) %> |
+          <%= link_to t(".markdown"), chapter_projects_path(@chapter, format: :md, export_all: true, **filters) %>
+        </div>
+      </details>
+    <% else %>
+      <%= t(".export-projects") %>:
     <% end %>
-  </p>
+  </div>
 
   <%= render @projects %>
   <%= will_paginate(@projects, params: {chapter_id: @chapter.to_param}) %>

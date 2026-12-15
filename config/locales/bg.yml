@@ -179,8 +179,10 @@ bg:
       title:
         one: "%{count} Проект за %{name}"
         other: "%{count} Проекти за %{name}"
+      csv: CSV
+      markdown: Markdown
       export-projects: Експортирай Филтрирани
-      export-all-projects: Експортирай всички от Data Range          
+      export-all-projects: Експортирай филтрираните за всички епизоди
     show:
       back-to: 'Назад към <a href="%{url}">%{name}</a>'
   emails:

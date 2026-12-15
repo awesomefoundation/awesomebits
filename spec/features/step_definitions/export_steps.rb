@@ -5,11 +5,14 @@ step 'I visit a chapters projects page' do
 end
 
 step 'I export all projects' do
-  click_link 'Export All From Date Range'
+  expect(page).not_to have_link(href: /export_all=true/, visible: true)
+  find("summary", text: "Export filtered").click
+  within('[role="group"][aria-label="Export filtered for all chapters"]') { click_link "CSV" }
 end
 
 step 'I should not see the export all link' do
-  expect(page).not_to have_css('p', :text => 'Export All From Date Range')
+  expect(page).not_to have_link(href: /export_all=true/, visible: :all)
+  expect(page).not_to have_css("summary", text: "Export filtered")
 end
 
 step 'I filter to the last :num_days day(s)' do |num_days|

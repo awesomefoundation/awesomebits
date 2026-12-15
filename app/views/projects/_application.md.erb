@@ -1,0 +1,71 @@
+<% zone = project.chapter.time_zone -%>
+## <%== project.title %>
+
+- Review URL: <<%= chapter_project_url(project.chapter, project) %>>
+<% if project.winner? -%>
+- Public URL: <<%= funded_project_url(project) %>>
+<% end -%>
+- Project ID: <%= project.id %>
+- Chapter: <%== project.chapter.name %>
+- Submitted: <%= project.created_at.in_time_zone(zone).iso8601 %>
+<% if project.funded_on -%>
+- Funded: <%= project.funded_on.iso8601 %>
+<% end -%>
+<% if project.hidden_at -%>
+- Hidden at: <%= project.hidden_at.in_time_zone(zone).iso8601 %>
+<% end -%>
+<% if project.hidden_reason.present? -%>
+- Hidden reason: <%== project.hidden_reason %>
+<% end -%>
+
+### Applicant
+
+- Name: <%== project.name %>
+- Email: <%== project.email %>
+<% if project.phone.present? -%>
+- Phone: <%== project.phone %>
+<% end -%>
+<% if project.url.present? -%>
+- Website: <%== project.url %>
+<% end -%>
+<% if project.rss_feed_url.present? -%>
+- RSS feed: <%== project.rss_feed_url %>
+<% end -%>
+
+### About the project
+
+<%== project.about_project %>
+
+### How the money will be used
+
+<%== project.use_for_money %>
+
+### About the applicant
+
+<%== project.about_me %>
+<% questions = project.extra_questions_array -%>
+<% if questions.any? -%>
+
+### Additional questions
+<% questions.each do |question| -%>
+
+#### <%== question.text %>
+
+<%== question.answer.presence || "_Not answered_" %>
+<% end -%>
+<% end -%>
+<% attachments = project.photos.select(&:image) -%>
+<% if attachments.any? -%>
+
+### Attachments
+
+<% attachments.each.with_index(1) do |photo, number| -%>
+<%= number %>. <%== markdown_attachment_link(photo, number) %>
+<% if photo.caption.present? -%>
+   <%== photo.caption %>
+<% end -%>
+<% end -%>
+<% end -%>
+
+---
+

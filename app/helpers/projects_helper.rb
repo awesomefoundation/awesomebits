@@ -1,4 +1,10 @@
 module ProjectsHelper
+  def markdown_attachment_link(photo, number)
+    filename = photo.original_filename.presence || "Attachment #{number}"
+    label = filename.gsub(/[\\\[\]]/) { |char| "\\#{char}" }
+    "[#{label}](<#{photo.original_url}>)"
+  end
+
   def grouped_chapter_options_for(project)
     Chapter.select_data(project.persisted? ? :all : :active, include_any: project.persisted? || Chapter.any_chapter.active?)
   end

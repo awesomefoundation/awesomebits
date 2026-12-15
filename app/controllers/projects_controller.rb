@@ -16,7 +16,8 @@ class ProjectsController < ApplicationController
     @start_date, @end_date = extract_timeframe
     @short_listed = params[:short_list]
 
-    project_filter = ProjectFilter.new(@chapter.projects).during(@start_date, @end_date)
+    projects = export_all? ? Project.all : @chapter.projects
+    project_filter = ProjectFilter.new(projects).during(@start_date, @end_date)
 
     # Only display projects that do not require human review
     project_filter.not_pending_moderation
@@ -35,11 +36,9 @@ class ProjectsController < ApplicationController
       project_filter.search(@q)
     end
 
-    # Count projects under moderation for the notification box
-    @moderation_count = @chapter.projects_pending_moderation.count
-
     respond_to do |format|
       format.html do
+        @moderation_count = @chapter.projects_pending_moderation.count
         @projects = project_filter.page(params[:page]).result.includes(:users, :photos, :real_photos)
         @comments = Comment.where(project_id: @projects.collect(&:id)).includes(:user, :project).viewable_by(user: current_user, chapter: @chapter).by_date
 
@@ -47,14 +46,18 @@ class ProjectsController < ApplicationController
       end
 
       format.csv do
-        if export_all?
-          @projects = Project.during_timeframe(@start_date, @end_date)
-        else
-          @projects = project_filter.result
-        end
+        send_file_headers! filename: export_filename(:csv), type: "text/csv"
+        render body: Project.csv_export(project_filter.result.preload(:chapter)), content_type: 'text/csv'
+      end
 
-        headers["Content-Disposition"] = "attachment; filename=#{@chapter.slug}_export.csv"
-        render body: Project.csv_export(@projects), content_type: 'text/csv'
+      format.md do
+        send_file_headers! filename: export_filename(:md), type: "text/markdown"
+        # Keep Rack::ETag from buffering the full download.
+        headers["Last-Modified"] = Time.current.httpdate
+        filters = { chapter_name: export_all? ? nil : @chapter.name,
+                    start_date: @start_date, end_date: @end_date, query: @q,
+                    shortlisted: @short_listed, funded: params[:funded] }
+        self.response_body = ProjectMarkdownExport.new(project_filter.result, view_context, filters).each
       end
     end
   end
@@ -186,7 +189,13 @@ class ProjectsController < ApplicationController
   helper_method :current_project
 
   def export_all?
-    params[:export_all] && current_user.admin?
+    params[:export_all] && current_user.admin? &&
+      (request.format.csv? || request.format.md?)
+  end
+
+  def export_filename(extension)
+    scope = export_all? ? "all-chapters" : @chapter.slug
+    "#{Time.current.strftime('%Y%m%d%H%M')}-#{scope}-export.#{extension}"
   end
 
   def current_chapter_for_user

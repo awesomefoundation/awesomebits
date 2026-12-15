@@ -1,0 +1,19 @@
+# Project Applications
+
+- Scope: <%== chapter_name || "All chapters" %>
+<% if start_date.present? -%>
+- Start date: <%== start_date %>
+<% end -%>
+<% if end_date.present? -%>
+- End date: <%== end_date %>
+<% end -%>
+<% if query.present? -%>
+- Search: <%== query %>
+<% end -%>
+<% if shortlisted -%>
+- My shortlist only
+<% end -%>
+<% if funded -%>
+- Funded only
+<% end -%>
+
