@@ -37,6 +37,6 @@ module ApplicationHelper
   end
 
   def current_params_with_locale(locale)
-    params.reject { |p| %w(params).include?(p) }.permit!.merge(locale: locale, only_path: true)
+    url_for(request.query_parameters.merge(locale: locale))
   end
 end

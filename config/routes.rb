@@ -53,7 +53,7 @@ Rails.application.routes.draw do
 
     resources :funded_projects, path: "projects", only: [:index, :show]
 
-    resources :projects, except: [:index, :show] do
+    resources :projects, except: [:index, :show, :new, :create] do
       member do
         put "hide"
         put "unhide"
@@ -70,7 +70,7 @@ Rails.application.routes.draw do
 
     resources :moderations, only: [:index]
 
-    resources :submissions, controller: "projects" do
+    resources :submissions, only: [:index, :new, :create], controller: "projects" do
       collection do
         get "success"
       end
