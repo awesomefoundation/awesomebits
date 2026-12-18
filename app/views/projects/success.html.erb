@@ -6,7 +6,7 @@
     <p><%= t(".description", chapter: @chapter.name) %></p>
 
     <% unless embed? %>
-      <p><%= link_to t(".explore-projects"), projects_path %></p>
+      <p><%= link_to t(".explore-projects"), funded_projects_path %></p>
     <% end %>
 
     <p>

@@ -2,6 +2,12 @@ require 'spec_helper'
 
 describe ProjectsController do
   context "routing" do
+    it "routes the dashboard link to the projects index without a chapter" do
+      expect(get: submissions_path(locale: "en")).to route_to(
+        controller: "projects", action: "index", locale: "en"
+      )
+    end
+
     it "routes /chapters/boston/projects to projects#index" do
       expect({get: "/chapters/boston/projects"}).to route_to(
         {:controller => "projects", :action => "index", :chapter_id => "boston"}
