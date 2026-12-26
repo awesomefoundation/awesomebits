@@ -30,7 +30,7 @@ en:
     acceptances:
       cannot: "Could not accept the invitation"
     projects:
-      hide-reason-required: You must supply a reason a to hide a project
+      hide-reason-required: You must supply a reason to hide a project
       error: There was a problem saving your project
   flashes:
     failure_when_not_signed_in: You must be logged in.
