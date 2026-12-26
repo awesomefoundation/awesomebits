@@ -6,10 +6,13 @@
     formats:
       default: "%d-%m-%Y"
       funding: "%B %Y"
+    # rails-i18n 7 does not include Armenian.
+    month_names: [~, հունվար, փետրվար, մարտ, ապրիլ, մայիս, հունիս, հուլիս, օգոստոս, սեպտեմբեր, հոկտեմբեր, նոյեմբեր, դեկտեմբեր]
   word:
     inactive: Ոչ ակտիվ
     twitter: Twitter
     facebook: Facebook
+    monthly: "Ամեն ամիս"
   flash:
     permissions:
       must-be-admin: "Դուք պետք է ադմինիստրատոր լինեք:"
@@ -30,6 +33,7 @@
       cannot: "Չի կարող ընդունել հրավերը"
     projects:
       hide-reason-required: "Դուք պետք է ներկայացնեք նախագիծը թաքցնելու պատճառը:"
+      error: "Նախագիծը պահպանելիս սխալ է տեղի ունեցել։"
   flashes:
     failure_when_not_signed_in: "Դուք պետք է գրանցված լինեք:"
   layouts:
@@ -48,6 +52,7 @@
       want_to_help: Ընդգրկվել
       sign-out: Դուրս գալ
       sign-in: Մուտք
+      start_a_chapter: "Ստեղծել մասնաճյուղ"
   shared:
     sidebar:
       projects: Նախագծեր
@@ -61,6 +66,7 @@
       view-all-users: Բոլոր օգտատերերը
       trustee-resources: Հոգաբարձուների Ռեսուրսներ
       admin: Ադմին
+      project-moderation: "Նախագծերի ստուգում"
   home:
     index:
       title: "Առաջ մղելով հավեսով գաղափարներ տիեզերքում՝ $1,000 ամեն անգամ:"
@@ -115,6 +121,7 @@
         id: ID
         votes: Քվեներ
         date: օր
+      past-trustees-filter: "Նախկին հոգաբարձուների ձայները"
   funded_projects:
     show:
       edit: Խմբագրել նախագիծ
@@ -126,6 +133,10 @@
       feed-title: Վերջին գրառումները
       prev-project: Նախորդ Նախագիծը
       next-project: Հաջորդ Նախագիծը
+      view-photos: "Դիտել լուսանկարները"
+    index:
+      all_chapters: "Բոլոր մասնաճյուղերը"
+      reset: "Մաքրել զտիչները"
   projects:
     wait-for-uploads-to-complete: "Խնդրում ենք սպասել լուսանկարի բեռնման ավարտին նախքան Ձեր դիմումը ուղարկելը:"
     project:
@@ -145,6 +156,11 @@
       not-answered: Չպատասխանված
       images: "Լուսանկարներ:"
       image: "Լուսանկար #%{index}"
+      publish-as-winner: "Հրապարակել որպես հաղթող"
+      unpublish-as-winner: "Հեռացնել հաղթողների ցանկից"
+      add-comment: "Ավելացնել մեկնաբանություն"
+      confirm-delete-comment: "Վստա՞հ եք, որ ցանկանում եք ջնջել այս մեկնաբանությունը։"
+      delete-comment: "Ջնջել մեկնաբանությունը"
     hide_form:
       hide: Թաքցնել
       unhide: Ցուցադրել
@@ -161,6 +177,11 @@
       apply: Դիմել
     success:
       title: "Շնորհակալություն դիմելու համար:"
+      description: "Անհամբեր սպասում ենք %{chapter} մասնաճյուղին ներկայացրած ձեր դիմումը դիտարկելուն։"
+      explore-projects: "Դիտել Օսմ հիմնադրամի մյուս նախագծերը"
+      share-on-twitter: "Կիսվել Twitter-ում"
+      share-on-facebook: "Կիսվել Facebook-ում"
+      i-just-applied-tweet: "Հենց նոր դիմեցի %{twitter}-ի դրամաշնորհի համար։"
     form:
       prompt: "- Ընտրեք -"
       continue: "Անցնել դիմումի լրացմանը"
@@ -178,14 +199,23 @@
       short-list-filter: Իմ սեղմ ցուցակը
       funded-filter: Միայն հաղթողներին
       title:
-        one: "%{count} նախագիծ %{name} համար"
-        other: "%{count} նախագիծ %{name} համար"
+        one: "%{name} — %{count} նախագիծ"
+        other: "%{name} — %{count} նախագիծ"
       csv: CSV
       markdown: Markdown
       export-projects: Արտահանել զտվածը
       export-all-projects: Արտահանել բոլոր մասնաճյուղերի զտված արդյունքները
+      review-now: "Ստուգել հիմա"
+      held-for-review:
+        one: "%{count} նախագիծ սպասում է ստուգման"
+        other: "%{count} նախագիծ սպասում է ստուգման"
     show:
       back-to: 'Ետ դեպի <a href="%{url}">%{name}</a>'
+    moderation:
+      spam: "Սպամ"
+      not-spam: "Սպամ չէ"
+      undo: "Չեղարկել"
+      spam-signals: "Սպամի նշաններ՝ %{signals}"
   emails:
     invitation:
       subject: "Դուք հրավիրվել եք Օսմ հիմնադրամի %{name} մասնաճյուղ"
@@ -206,8 +236,8 @@
       promote_admin: Դարձնել ադմին
       error_dean_promotion: Չի հաջողվել դարձնել դեկան
       error_dean_demotion: Չի հաջողվել դարձնել հոգաբարձու
-      error_admin_promotion: Չի հաջողվել դարձնել անդամ
-      error_admin_demotion: Չի հաջողվել դարձնել ադմին
+      error_admin_promotion: Չի հաջողվել դարձնել ադմին
+      error_admin_demotion: Չի հաջողվել դարձնել անդամ
       error_removing_user: Սխալ է արձանագրվել օգտատիրոջը հեռացնելիս
       remove_from_chapter: Հեռացնել
     edit:
@@ -226,7 +256,7 @@
     about_us:
       title_tag: Մեր մասին
       meta_description: Օսմ հիմնադրամի մասին
-      meta_keywords: Հատուկ բառեր
+      meta_keywords: Հիմնաբառեր
     start_a_chapter:
       title_tag: Ստեղծել մասնաճյուղ
       meta_description: Ստեղծել Օսմ հիմնադրամի մասնաճյուղ
@@ -273,6 +303,8 @@
         use_for_money: Ինչպե՞ս եք օգտագործելու գումարը
         funded_on: Ֆինանսավորված է
         funded_description: Ֆինանսավորման նկարագրությունը
+        photos:
+          caption: "Ավելացնել մակագրություն (ըստ ցանկության)"
       chapter:
         name: Անուն
         slug: Հղման մեջ անունը
@@ -297,6 +329,10 @@
         new_password: Նոր գաղտնաբառ
         submit: Հաստատել
         user_image: Օգտատիրոջ լուսանկար
+      invitation:
+        chapter_id: "Ընտրեք մասնաճյուղ"
+        password: "Սահմանեք նոր գաղտնաբառ"
+        role_name: "Հրավիրել այս օգտատիրոջը՝ որպես դեկան"
     hints:
       project:
         funded_description: Տեսանելի է միայն ֆինանսավորված նախագծի էջում
@@ -308,6 +344,15 @@
         submission_response_email: "Այս տեքստը կներառվի ուղարկվող հաստատման նամակում"
         hide_trustees: Հոգաբարձուների ցուցակը ցույց չտալ մասնաճյուղի էջում
         application_intro: "Այս տեքստը կհայտնվի ձեր դիմումի ձևի վերևում։ Ընտրովի է, սահմանափակված 1,000 նիշով։ Ձևաչափում՝ **թավ** _շեղ_ [հղում](http://example.com)"
+    placeholders:
+      comment:
+        body: "Գրեք մեկնաբանությունը և սեղմեք Enter՝ ուղարկելու համար"
+      project:
+        photos:
+          caption: "Օրինակ՝ լուսանկարի հեղինակ, նկարի կարճ նկարագրություն"
+    prompts:
+      invitation:
+        chapter_id: "- Ընտրեք -"
   activerecord:
     attributes:
       chapter:
@@ -315,6 +360,11 @@
         facebook_url: Facebook URL
         instagram_url: Instagram URL
         blog_url: Բլոգի URL
+        application_intro: "Դիմումի ներածական տեքստ"
+        email_address: "Էլհասցե"
+        hide_trustees: "Թաքցնել հոգաբարձուներին"
+        country: "Երկիր"
+        time_zone: "Ժամային գոտի"
     errors:
       models:
         chapter:
@@ -325,7 +375,82 @@
           attributes:
             url:
               invalid: Վավերացված կայք չէ
+            base:
+              spam_detected: "Դիմումն ամբողջական չէ։"
+        vote:
+          attributes:
+            chapter_id:
+              invalid_for_user: "անվավեր է այս օգտատիրոջ համար"
   meta:
     description: "Առաջ մղելով հավեսով գաղափարներ տիեզերքում՝ $1,000 ամեն անգամ:"
   feed:
     title: "Օսմ հիմնադրամ - Նախագծեր"
+  moderations:
+    index:
+      viewing-all-moderated: "Ցուցադրված են ստուգման ուղարկված բոլոր նախագծերը"
+      moderating-projects:
+        one: "Ստուգման փուլում է %{count} նախագիծ"
+        other: "Ստուգման փուլում է %{count} նախագիծ"
+      back-to-approved-projects: "Վերադառնալ հաստատված նախագծերին"
+      view-all: "ցուցադրել բոլորը"
+      view-unmoderated-only: "ցուցադրել միայն չստուգվածները"
+      moderation: "Նախագծերի ստուգում"
+      title:
+        one: "%{name} — %{count} նախագիծ"
+        other: "%{name} — %{count} նախագիծ"
+  passwords:
+    create:
+      description: "Մի քանի րոպեից էլեկտրոնային նամակ կստանաք՝ գաղտնաբառը փոխելու հրահանգներով։"
+    edit:
+      description: "Ձեր գաղտնաբառը վերակայվել է։ Ստորև ընտրեք նոր գաղտնաբառ։"
+      title: "Փոխել գաղտնաբառը"
+    new:
+      description: "Մուտքագրեք ձեր էլեկտրոնային հասցեն՝ գաղտնաբառը վերակայելու հղում ստանալու համար։"
+      title: "Վերակայել գաղտնաբառը"
+  invitations:
+    new:
+      title: "Հրավիրել նոր հոգաբարձու"
+      invite_to_chapter: "Հոգաբարձուն կհրավիրվի հետևյալ մասնաճյուղ՝"
+      invite: "Հրավիրել"
+    create:
+      invitation_sent: "Ձեր հրավերն ուղարկվել է %{email} հասցեին։"
+  acceptances:
+    new:
+      title: "Ընդունեք հոգաբարձու դառնալու հրավերը"
+      accept: "Ընդունել"
+    create:
+      success: "Ձեր հաշիվը հաջողությամբ ստեղծվել է։"
+  winners:
+    edit:
+      title: "Հրապարակել հաղթող նախագիծը"
+      description: "Այս տեղեկությունները կհրապարակվեն հաղթող նախագծի հանրային էջում և ձեր մասնաճյուղի էջում։"
+      save: "Հրապարակել հաղթող նախագիծը"
+      cancel: "կամ վերադառնալ՝ առանց այս նախագիծը հաղթող ճանաչելու"
+    form:
+      chapter_id: "Ֆինանսավորող մասնաճյուղ"
+      name: "Նախագծի հեղինակի անունը"
+      image-notes: "**Վերբեռնեք առնվազն մեկ նկար։ Այն կցուցադրվի գլխավոր էջում՝ ձեր նախագծի հղումով։** Սխալի դեպքում կրկին փորձեք ավելի փոքր ֆայլով։"
+      hints:
+        chapter_id: "Մասնաճյուղը կարող եք փոխել միայն այն դեպքում, երբ դիմելիս ընտրվել է «Any» (ցանկացած մասնաճյուղ) տարբերակը։"
+        funded_on: "Ե՞րբ եք տրամադրել դրամաշնորհը։ Կարող եք նշել նաև ավելի վաղ ամսաթիվ։ Այն որոշում է նախագծերի հերթականությունը ձեր մասնաճյուղի էջում և գլխավոր էջում։"
+  helpers:
+    label:
+      session:
+        email: "Էլհասցե"
+        password: "Գաղտնաբառ"
+      password_reset:
+        password: "Ընտրեք գաղտնաբառ"
+      password:
+        email: "Էլհասցե"
+    submit:
+      session:
+        submit: "Մուտք"
+      password_reset:
+        submit: "Պահպանել գաղտնաբառը"
+      password:
+        submit: "Վերակայել գաղտնաբառը"
+      chapter:
+        update: "Թարմացնել մասնաճյուղը"
+  will_paginate:
+    previous_label: "&#8592; Նախորդ"
+    next_label: "Հաջորդ &#8594;"
