@@ -10,6 +10,7 @@ pt:
     inactive: Inativo
     twitter: Twitter
     facebook: Facebook
+    monthly: "Mensalmente"
   flash:
     permissions:
       must-be-admin: Você deve ser um administrador.
@@ -30,6 +31,7 @@ pt:
       cannot: "Não foi possível aceitar o convite"
     projects:
       hide-reason-required: Você deve apresentar uma razão para esconder um projeto
+      error: "Ocorreu um problema ao salvar seu projeto"
   flashes:
     failure_when_not_signed_in: Você deve estar autenticado.
   layouts:
@@ -48,6 +50,7 @@ pt:
       want_to_help: Junte-se a Nós
       sign-out: Sair
       sign-in: Entrar
+      start_a_chapter: "Comece um Capítulo"
   shared:
     sidebar:
       projects: Projetos
@@ -61,6 +64,7 @@ pt:
       view-all-users: Ver Todos os Usuários
       trustee-resources: Recursos para Curadores
       admin: Administrador
+      project-moderation: "Moderação de projetos"
   home:
     index:
       title: Tornando o universo mais irado, $1.000 de cada vez.
@@ -115,6 +119,7 @@ pt:
         id: ID
         votes: Votos
         date: Data
+      past-trustees-filter: "Votos de ex-curadores"
   funded_projects:
     show:
       edit: Editar Projeto
@@ -126,6 +131,10 @@ pt:
       feed-title: Postagens Recentes
       prev-project: Projeto anterior
       next-project: O próximo projeto
+      view-photos: "Ver fotos"
+    index:
+      all_chapters: "Todos os capítulos"
+      reset: "Limpar filtros"
   projects:
     wait-for-uploads-to-complete: Por favor aguarde o upload de suas imagens terminar antes de submeter seu application.
     project:
@@ -145,6 +154,11 @@ pt:
       not-answered: Não Respondido
       images: "Imagens:"
       image: "Imagen #%{index}"
+      publish-as-winner: "Publicar como vencedor"
+      unpublish-as-winner: "Remover da lista de vencedores"
+      add-comment: "Adicionar comentário"
+      confirm-delete-comment: "Tem certeza de que deseja excluir este comentário?"
+      delete-comment: "Excluir comentário"
     hide_form:
       hide: Esconder
       unhide: Mostrar
@@ -182,14 +196,23 @@ pt:
       short-list-filter: Marcados por mim
       funded-filter: Projetos ganhadores
       title:
-        one: "%{count} Projeto do capítulo %{name}"
-        other: "%{count} Projetos do capítulo %{name}"
+        one: "%{count} projeto do capítulo %{name}"
+        other: "%{count} projetos do capítulo %{name}"
       csv: CSV
       markdown: Markdown
       export-projects: Exportar Filtrados
       export-all-projects: Exportar resultados filtrados de todos os capítulos
+      review-now: "Analisar agora"
+      held-for-review:
+        one: "%{count} projeto aguardando análise"
+        other: "%{count} projetos aguardando análise"
     show:
       back-to: 'Volta para <a href="%{url}">%{name}</a>'
+    moderation:
+      spam: "Spam"
+      not-spam: "Não é spam"
+      undo: "Desfazer"
+      spam-signals: "Indícios de spam: %{signals}"
   emails:
     invitation:
       subject: "Você foi convidado para o capítulo %{name} da Awesome Foundation!"
@@ -206,12 +229,12 @@ pt:
     user:
       promote_to_dean: Tornar Decano
       demote_to_trustee: Retornar a Curador
-      demote_admin: Conceder Administração
-      promote_admin: Revogar Administração
+      demote_admin: Revogar permissões de administrador
+      promote_admin: Conceder permissões de administrador
       error_dean_promotion: Falha na promoção a decano
       error_dean_demotion: Falha no retorno a curador
-      error_admin_promotion: Falha na concessão de administração
-      error_admin_demotion: Falha na revogação de administração
+      error_admin_promotion: Não foi possível conceder permissões de administrador
+      error_admin_demotion: Não foi possível revogar as permissões de administrador
       error_removing_user: Erro ao remover usuário
       remove_from_chapter: Remover
     edit:
@@ -277,6 +300,8 @@ pt:
         use_for_money: Como você vai usar o dinheiro?
         funded_on: Financiado em
         funded_description: Descrição do Projeto Financiado
+        photos:
+          caption: "Adicionar legenda (opcional)"
       chapter:
         name: Nome
         slug: Nome na URL
@@ -304,6 +329,10 @@ pt:
         new_password: Nova Senha
         submit: Enviar
         user_image: Imagem do Usuário
+      invitation:
+        chapter_id: "Selecione um capítulo"
+        password: "Defina uma nova senha"
+        role_name: "Convidar este usuário como decano"
     hints:
       project:
         funded_description: Visível apenas na página do projeto fundado.
@@ -313,8 +342,17 @@ pt:
       chapter:
         description: "Formatação: **negrito** _itálico_ [link](http://example.com)"
         submission_response_email: Esse texto será incluído no email de confirmação enviado para os projetos candidatos ao prêmio
-        hide_trustees: Impedir que a lista de trustees seja exibida na página do capítulo público
+        hide_trustees: Impedir que a lista de curadores seja exibida na página pública do capítulo
         application_intro: "Esse texto aparecerá no topo do seu formulário de inscrição. Opcional, limitado a 1.000 caracteres. Formatação: **negrito** _itálico_ [link](http://example.com)"
+    placeholders:
+      comment:
+        body: "Digite seu comentário e pressione Enter para enviar"
+      project:
+        photos:
+          caption: "Ex.: crédito da foto, breve descrição da imagem"
+    prompts:
+      invitation:
+        chapter_id: "- Selecione -"
   activerecord:
     attributes:
       chapter:
@@ -322,6 +360,11 @@ pt:
         hide_trustees: Ocultar curadores
         country: País
         time_zone: Fuso horário
+        twitter_url: "URL do Twitter"
+        facebook_url: "URL do Facebook"
+        instagram_url: "URL do Instagram"
+        blog_url: "URL do blog"
+        application_intro: "Texto de introdução do formulário de inscrição"
     errors:
       models:
         chapter:
@@ -332,6 +375,12 @@ pt:
           attributes:
             url:
               invalid: não é um endereço válido de site
+            base:
+              spam_detected: "A inscrição está incompleta"
+        vote:
+          attributes:
+            chapter_id:
+              invalid_for_user: "não é válido para este usuário"
   meta:
     description: Tornando o universo mais Irado, $1.000 de cada vez.
   will_paginate:
@@ -341,3 +390,67 @@ pt:
     submit:
       chapter:
         update: Atualizar capítulo
+      session:
+        submit: "Entrar"
+      password_reset:
+        submit: "Salvar senha"
+      password:
+        submit: "Redefinir sua senha"
+    label:
+      session:
+        email: "E-mail"
+        password: "Senha"
+      password_reset:
+        password: "Escolha uma senha"
+      password:
+        email: "E-mail"
+  moderations:
+    index:
+      viewing-all-moderated: "Exibindo todos os projetos enviados para moderação"
+      moderating-projects:
+        one: "%{count} projeto em análise"
+        other: "%{count} projetos em análise"
+      back-to-approved-projects: "Voltar aos projetos aprovados"
+      view-all: "ver todos"
+      view-unmoderated-only: "ver apenas os que aguardam análise"
+      moderation: "Moderação de projetos"
+      title:
+        one: "%{count} projeto do capítulo %{name}"
+        other: "%{count} projetos do capítulo %{name}"
+  passwords:
+    create:
+      description: "Em alguns minutos, você receberá um e-mail com instruções para alterar sua senha."
+    edit:
+      description: "Sua senha foi redefinida. Escolha uma nova senha abaixo."
+      title: "Alterar sua senha"
+    new:
+      description: "Digite seu e-mail para receber um link para redefinir sua senha."
+      title: "Redefinir sua senha"
+  invitations:
+    new:
+      title: "Convidar um novo curador"
+      invite_to_chapter: "O curador será convidado para o capítulo:"
+      invite: "Convidar"
+    create:
+      invitation_sent: "Seu convite foi enviado para %{email}."
+  acceptances:
+    new:
+      title: "Aceitar o convite para ser curador"
+      accept: "Aceitar"
+    create:
+      success: "Sua conta foi criada com sucesso."
+  winners:
+    edit:
+      title: "Publicar um projeto vencedor"
+      description: "Estas informações serão publicadas na página pública do projeto vencedor e na página do seu capítulo."
+      save: "Publicar projeto vencedor"
+      cancel: "ou voltar sem marcar este projeto como vencedor"
+    form:
+      chapter_id: "Capítulo financiador"
+      name: "Nome do autor do projeto"
+      image-notes: "**Envie pelo menos uma imagem. Ela aparecerá na página inicial com um link para seu projeto.** Se ocorrer um erro, tente novamente com um arquivo menor."
+      hints:
+        chapter_id: "Só é possível alterar o capítulo se o projeto tiver sido enviado para “Any” (qualquer capítulo)."
+        funded_on: "Quando seu capítulo concedeu o apoio financeiro? Você pode indicar uma data passada. Essa data determina a ordem dos projetos na página do capítulo e na página inicial."
+  feed:
+    title: "Awesome Foundation - Projetos"
