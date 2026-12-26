@@ -6,7 +6,6 @@ db/*.sqlite3
 log/*.log
 tmp/
 .sass-cache/
-db/schema.rb
 public/system
 *.DS_Store
 coverage/*
