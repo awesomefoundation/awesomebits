@@ -14,7 +14,7 @@ jobs:
 
     services:
       postgres:
-        image: postgres:14
+        image: postgres:17
         env:
           POSTGRES_PASSWORD: postgres
         ports:
@@ -33,10 +33,5 @@ jobs:
       with:
         bundler-cache: true # runs 'bundle install' and caches installed gems
 
-    - name: Set up database
-      run: |
-        bundle exec rake db:create
-        bundle exec rake db:migrate --trace
-
-    - name: Build and test
-      run: bundle exec rake
+    - name: Run tests
+      run: bundle exec rake db:test:prepare db:abort_if_pending_migrations default
