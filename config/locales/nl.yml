@@ -145,7 +145,6 @@ nl:
       moderating-projects:
         one: "%{count} gemodereerd project beoordelen"
         other: "%{count} gemodereerde projecten beoordelen"
-      review-now: Beoordeel nu
       back-to-approved-projects: Terug naar goedgekeurde projecten
       view-all: bekijk alles
       view-unmoderated-only: bekijk alleen onbeoordeelde
@@ -227,6 +226,7 @@ nl:
       markdown: Markdown
       export-projects: Exporteer Gefilterd
       export-all-projects: Gefilterde resultaten van alle chapters exporteren
+      review-now: Beoordeel nu
       held-for-review:
         one: "%{count} project wacht op beoordeling"
         other: "%{count} projecten wachten op beoordeling"
@@ -273,6 +273,7 @@ nl:
       remove: Verwijder
       dean: Dean
       admin: Beheerder
+      edit: "Bewerken"
   invitations:
     new:
       title: Nodig een nieuwe trustee uit

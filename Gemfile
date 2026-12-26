@@ -3,6 +3,7 @@ source 'https://rubygems.org'
 ruby '3.3.14'
 
 gem 'rails', '7.2.4'
+gem 'rails-i18n', '~> 7.0.0'
 gem 'rake'
 gem 'bootsnap','>= 1.1.0', require: false
 

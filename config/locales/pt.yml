@@ -97,7 +97,7 @@ pt:
         photo-alt-text: "Foto de %{name}"
       apply-for-grant: Envie Sua Proposta
       inactive-chapter: Este capítulo está inativo.
-      inactive-chapter-reason: Um capítulo é considerado inativo quando não tiver apoiado projetos em um período de seis meses. Se você estiver interessado em reiniciar este capítulo, por favor %{contact_link:entre em contato}.
+      inactive-chapter-reason: Um capítulo é considerado inativo se não concedeu apoio financeiro a nenhum projeto nos últimos seis meses. Se quiser reativá-lo, %{start_link:veja como começar}.
     edit:
       title: Editar informações do capítulo
     new:
@@ -225,6 +225,7 @@ pt:
       remove: Remover
       dean: Decano
       admin: Administrador
+      edit: "Editar"
   pages:
     about_us:
       title_tag: Sobre Nós

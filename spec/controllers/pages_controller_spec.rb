@@ -4,7 +4,7 @@ describe HighVoltage::PagesController, '#show' do
   render_views
 
   %w(about_us faq start_a_chapter).each do |page|
-    %w(bg en es fr hy pt ru).each do |locale|
+    I18n.available_locales.each do |locale|
       context "on GET to /#{locale}/#{page}" do
         before do
           get :show, params: { id: page, locale: locale }

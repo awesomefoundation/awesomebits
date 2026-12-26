@@ -11,6 +11,9 @@ module Awesomefoundation
     # Initialize configuration defaults for originally generated Rails version.
     config.load_defaults 7.2
 
+    config.i18n.available_locales = %i[bg en es fr hy nl pt ru]
+    config.rails_i18n.enabled_modules = [:locale]
+
     # Please, add to the `ignore` list any other `lib` subdirectories that do
     # not contain `.rb` files, or that should not be reloaded or eager loaded.
     # Common ones are `templates`, `generators`, or `middleware`, for example.
