@@ -15,4 +15,22 @@ describe HighVoltage::PagesController, '#show' do
       end
     end
   end
+
+  context 'when a DMCA policy is configured' do
+    around do |example|
+      original_url = ENV['DMCA_URL']
+      ENV['DMCA_URL'] = 'https://example.org/dmca'
+      example.run
+    ensure
+      ENV['DMCA_URL'] = original_url
+    end
+
+    I18n.available_locales.each do |locale|
+      it "links to the policy on /#{locale}/about_us" do
+        get :show, params: { id: 'about_us', locale: locale }
+
+        expect(Capybara.string(response.body)).to have_link(href: ENV['DMCA_URL'], text: /DMCA/)
+      end
+    end
+  end
 end
