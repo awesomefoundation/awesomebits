@@ -410,6 +410,10 @@ nl:
         instagram_url: Instagram URL
         blog_url: Blog URL
         application_intro: Aanmeldingsintro Tekst
+        email_address: "E-mailadres"
+        hide_trustees: "Trustees verbergen"
+        country: "Land"
+        time_zone: "Tijdzone"
     errors:
       models:
         chapter:
@@ -430,3 +434,24 @@ nl:
     description: Het belang van Awesome bevorderen in het universum, $1.000 per keer.
   feed:
     title: Awesome Foundation - Projecten
+  helpers:
+    label:
+      session:
+        email: "E-mailadres"
+        password: "Wachtwoord"
+      password_reset:
+        password: "Kies een wachtwoord"
+      password:
+        email: "E-mailadres"
+    submit:
+      session:
+        submit: "Inloggen"
+      password_reset:
+        submit: "Wachtwoord opslaan"
+      password:
+        submit: "Reset je wachtwoord"
+      chapter:
+        update: "Chapter bijwerken"
+  will_paginate:
+    previous_label: "&#8592; Vorige"
+    next_label: "Volgende &#8594;"
