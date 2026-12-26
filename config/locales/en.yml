@@ -145,7 +145,6 @@ en:
       moderating-projects:
         one: Reviewing %{count} moderated project
         other: Reviewing %{count} moderated projects
-      review-now: Review now
       back-to-approved-projects: Back to approved projects
       view-all: view all
       view-unmoderated-only: view unreviewed only
@@ -227,6 +226,7 @@ en:
       markdown: Markdown
       export-projects: Export filtered
       export-all-projects: Export filtered for all chapters
+      review-now: Review now
       held-for-review:
         one: "%{count} project held for review"
         other: "%{count} projects held for review"
@@ -273,6 +273,7 @@ en:
       remove: Remove
       dean: Dean
       admin: Admin
+      edit: "Edit"
   invitations:
     new:
       title: Invite a new trustee

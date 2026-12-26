@@ -220,6 +220,7 @@ bg:
       remove: Премахни
       dean: Декан
       admin: Администратор
+      edit: "Редактирай"
   pages:
     about_us:
       title_tag: За Нас

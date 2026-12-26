@@ -232,6 +232,7 @@ es:
       remove: Remover
       dean: Decano
       admin: Administrador
+      edit: "Editar"
   invitations:
     new:
       title: Invitar un nuevo administrador

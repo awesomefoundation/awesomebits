@@ -225,6 +225,7 @@ pt:
       remove: Remover
       dean: Decano
       admin: Administrador
+      edit: "Editar"
   pages:
     about_us:
       title_tag: Sobre Nós
