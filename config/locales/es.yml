@@ -10,6 +10,7 @@ es:
     inactive: Inactivo
     twitter: Twitter
     facebook: Facebook
+    monthly: "Mensualmente"
   flash:
     permissions:
       must-be-admin: Debes ser un administrador.
@@ -30,6 +31,7 @@ es:
       cannot: "La invitación no fue aceptada"
     projects:
       hide-reason-required: Usted deberá proveer una razón para esconder un proyecto
+      error: "Hubo un problema al guardar tu proyecto"
   flashes:
     failure_when_not_signed_in: Debes estar conectado.
   layouts:
@@ -62,6 +64,7 @@ es:
       view-all-users: Ver a todos los usuarios
       trustee-resources: Recursos para los administradores
       admin: Administrador
+      project-moderation: "Moderación de proyectos"
   home:
     index:
       title: promoviendo el interés por lo impresionante en el universo, $1,000 a la vez.
@@ -116,6 +119,7 @@ es:
         id: Identificación
         votes: Votos
         date: Fecha
+      past-trustees-filter: "Votos de antiguos administradores del capítulo"
   funded_projects:
     show:
       view-photos: "Ver fotos"
@@ -128,6 +132,9 @@ es:
       feed-title: Entradas recientes
       prev-project: Proyecto anterior
       next-project: El próximo proyecto
+    index:
+      all_chapters: "Todos los capítulos"
+      reset: "Restablecer"
   passwords:
     create:
       description: Usted recibirá un correo electrónico dentro de los próximos minutos. Contiene las instrucciones para cambiar su contraseña.
@@ -156,6 +163,11 @@ es:
       not-answered: No se ha respondido
       images: "Imágenes:"
       image: "Imagen #%{index}"
+      publish-as-winner: "Publicar como ganador"
+      unpublish-as-winner: "Quitar de la lista de ganadores"
+      add-comment: "Añadir un comentario"
+      confirm-delete-comment: "¿Seguro que quieres eliminar este comentario?"
+      delete-comment: "Eliminar comentario"
     hide_form:
       hide: Esconder
       unhide: Mostrar
@@ -172,6 +184,11 @@ es:
       apply: Solicita
     success:
       title: ¡Gracias por solicitar!
+      description: "Esperamos con interés revisar tu solicitud para el capítulo %{chapter}."
+      explore-projects: "Descubre más proyectos impresionantes"
+      share-on-twitter: "Compartir en Twitter"
+      share-on-facebook: "Compartir en Facebook"
+      i-just-applied-tweet: "¡Acabo de solicitar una beca de %{twitter}!"
     form:
       prompt: "- Selecciona -"
       continue: "Continuar a la solicitud"
@@ -189,14 +206,23 @@ es:
       short-list-filter: Mi lista de selecciones
       funded-filter: Solo ganadores
       title:
-        one: "%{count} Proyecto para %{name}"
-        other: "%{count} Proyectos para %{name}"
+        one: "%{count} proyecto para %{name}"
+        other: "%{count} proyectos para %{name}"
       csv: CSV
       markdown: Markdown
       export-projects: Exportación filtrada
       export-all-projects: Exportar resultados filtrados de todos los capítulos
+      review-now: "Revisar ahora"
+      held-for-review:
+        one: "%{count} proyecto pendiente de revisión"
+        other: "%{count} proyectos pendientes de revisión"
     show:
       back-to: 'Regreso a <a href="%{url}">%{name}</a>'
+    moderation:
+      spam: "Spam"
+      not-spam: "No es spam"
+      undo: "Deshacer"
+      spam-signals: "Indicios de spam: %{signals}"
   emails:
     invitation:
       subject: "Has sido invitado al capítulo de %{name} del Awesome Foundation!"
@@ -217,8 +243,8 @@ es:
       promote_admin: Promover
       error_dean_promotion: Promoción de decano falló
       error_dean_demotion: Degradación de decano falló
-      error_admin_promotion: Promoción de administrador falló
-      error_admin_demotion: Degradación de decano falló
+      error_admin_promotion: No se pudieron conceder los permisos de administrador del sitio
+      error_admin_demotion: No se pudieron retirar los permisos de administrador del sitio
       error_removing_user: Error al remover al usuario
       remove_from_chapter: Remover
     edit:
@@ -231,21 +257,21 @@ es:
       role: Posición
       remove: Remover
       dean: Decano
-      admin: Administrador
+      admin: Administrador del sitio
       edit: "Editar"
   invitations:
     new:
-      title: Invitar un nuevo administrador
-      invite_to_chapter: "Administrador sera invitados a:"
+      title: Invitar a un nuevo administrador del capítulo
+      invite_to_chapter: "Capítulo al que se invitará al administrador:"
       invite: Invitar
     create:
-      invitation_sent: Su invitación fue enviado a %{email}
+      invitation_sent: Se ha enviado la invitación a %{email}.
   acceptances:
     new:
-      title: Aceptar su invitación del administrador
+      title: Aceptar la invitación para ser administrador del capítulo
       accept: Aceptar
     create:
-      success: Su cuenta fue creado con éxito
+      success: Tu cuenta se ha creado correctamente.
   pages:
     about_us:
       title_tag: Acerca de nosotros
@@ -271,8 +297,8 @@ es:
       handbook_text: Para ayudarlo a comenzar, recogimos la sabiduría hemos ganado dando miles de subvenciones desde 2009 y ponerlo en nuestro [Nuevo manual de capítulos](https://wiki.awesomestudies.org/images/9/92/Awesome_Foundation_New_Chapter_Handbook.pdf). Descárguelo y léalo para descubrir qué se necesita para comenzar su propio capítulo. Haz eso ahora, ¡esperaremos!
       contact_header: Ponerse en contacto
       contact_text: Entonces ha leído el manual y está listo para comenzar. ¡Excelente! Envíe un correo electrónico a join@awesomefoundation.org y díganos quién es usted y dónde comienza su capítulo. Lo conectaremos con la comunidad global de Awesome Foundation y responderemos cualquier pregunta que pueda tener sobre cómo poner en marcha su capítulo.
-      trustees_header: Montar sus fideicomisarios
-      trustees_text: Los fideicomisarios están en el corazón de cada capítulo de Awesome Foundation. Ellos aportan dinero cada mes (generalmente $100 o el equivalente local) y deciden el ganador de cada subvención. ¡Es tu trabajo encontrar a estas personas y reunirlas a todas! Una vez que haya reunido a la mayoría de su equipo, infórmenos y lo agregaremos a nuestro sitio web para que pueda comenzar a aceptar solicitudes de subvención.
+      trustees_header: Reúne a los administradores de tu capítulo
+      trustees_text: Los administradores son el corazón de cada capítulo de Awesome Foundation. Ellos aportan dinero cada mes (generalmente $100 o el equivalente local) y deciden el ganador de cada subvención. ¡Es tu trabajo encontrar a estas personas y reunirlas a todas! Una vez que haya reunido a la mayoría de su equipo, infórmenos y lo agregaremos a nuestro sitio web para que pueda comenzar a aceptar solicitudes de subvención.
       launch_header: Iniciar
       launch_text: ¡Felicidades! Ahora eres parte del movimiento Awesome Foundation. Cuénteles a todos sobre su nuevo capítulo y comience a financiar lo fantástico, maravilloso y (nos atrevemos a decir) increíble en su comunidad.
     faq:
@@ -295,10 +321,12 @@ es:
         use_for_money: ¿Cómo utilizarás el dinero?
         funded_on: Becado en
         funded_description: Descripción de lo becado
+        photos:
+          caption: "Añade un pie de foto (opcional)"
       chapter:
         name: Nombre
         slug: Nombre en el URL
-        rss_feed_url: RSS Feed URL
+        rss_feed_url: URL del canal RSS
         description: Descripción
         extra_question_1: Pregunta adicional 1
         extra_question_2: Pregunta adicional 2
@@ -312,17 +340,17 @@ es:
         last_name: Apellido
         email: Correo electrónico
         bio: Biografía
-        url: Website URL
-        twitter_username: Twitter username
+        url: URL del sitio web
+        twitter_username: Nombre de usuario de Twitter
         facebook_url: Facebook URL
         linkedin_url: LinkedIn URL
         new_password: Nueva contraseña
         submit: Someter
         user_image: Imagen del usuario
       invitation:
-        chapter_id: Seleccionar una sección
+        chapter_id: Selecciona un capítulo
         password: Establecer una nueva contraseña
-        role_name: Invitar este usuario como decano
+        role_name: Invitar a este usuario como decano
     hints:
       project:
         funded_description: Solo visible en la página del proyecto becado
@@ -336,7 +364,13 @@ es:
         application_intro: "Este texto aparecerá en la parte superior del formulario de solicitud. Opcional, limitado a 1.000 caracteres. Formato: **negrita** _cursiva_ [enlace](http://example.com)"
     prompts:
       invitation:
-        chapter_id: "- Select -"
+        chapter_id: "- Selecciona -"
+    placeholders:
+      comment:
+        body: "Escribe un comentario y pulsa Intro para enviarlo"
+      project:
+        photos:
+          caption: "p. ej., autor de la foto o breve descripción de la imagen"
   activerecord:
     attributes:
       chapter:
@@ -348,6 +382,7 @@ es:
         hide_trustees: Ocultar administradores
         country: País
         time_zone: Zona horaria
+        application_intro: "Texto introductorio de la solicitud"
     errors:
       models:
         chapter:
@@ -358,6 +393,12 @@ es:
           attributes:
             url:
               invalid: no es un sitio web válido
+            base:
+              spam_detected: "La solicitud está incompleta"
+        vote:
+          attributes:
+            chapter_id:
+              invalid_for_user: "no es válido para este usuario"
   meta:
     description: Promover los intereses de lo impresionante en el universo, $1,000 a la vez.
   will_paginate:
@@ -367,5 +408,45 @@ es:
     submit:
       chapter:
         update: Actualize el Capítulo
+      session:
+        submit: "Iniciar sesión"
+      password_reset:
+        submit: "Guardar contraseña"
+      password:
+        submit: "Restablecer contraseña"
+    label:
+      session:
+        email: "Correo electrónico"
+        password: "Contraseña"
+      password_reset:
+        password: "Elige una contraseña"
+      password:
+        email: "Correo electrónico"
   feed:
     title: Awesome Foundation - Proyectos
+  moderations:
+    index:
+      viewing-all-moderated: "Se muestran todos los proyectos enviados a moderación"
+      moderating-projects:
+        one: "%{count} proyecto en revisión"
+        other: "%{count} proyectos en revisión"
+      back-to-approved-projects: "Volver a los proyectos aprobados"
+      view-all: "ver todos"
+      view-unmoderated-only: "ver solo los pendientes de revisión"
+      moderation: "Moderación de proyectos"
+      title:
+        one: "%{count} proyecto para %{name}"
+        other: "%{count} proyectos para %{name}"
+  winners:
+    edit:
+      title: "Publicar un proyecto ganador"
+      description: "Estos datos se publicarán en la página pública del proyecto ganador y en la de tu capítulo."
+      save: "Publicar proyecto ganador"
+      cancel: "o volver sin marcar este proyecto como ganador"
+    form:
+      chapter_id: "Capítulo que otorga la beca"
+      name: "Nombre del creador del proyecto"
+      image-notes: "**Sube al menos una imagen. Aparecerá en la página de inicio con un enlace a tu proyecto.** Si aparece un error, vuelve a intentarlo con un archivo más pequeño."
+      hints:
+        chapter_id: "Solo se puede cambiar si el proyecto se presentó a «Any» (cualquier capítulo)."
+        funded_on: "¿Cuándo otorgó la beca tu capítulo? Puedes indicar una fecha pasada. La fecha determina el orden de los proyectos en la página del capítulo y en la de inicio."
