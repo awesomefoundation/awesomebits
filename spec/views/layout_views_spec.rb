@@ -16,11 +16,9 @@ describe 'layouts/application' do
     end
 
     it 'includes an alternate language locale' do
-      I18n.locale = 'fr'
-
       view.stubs(:signed_in?).returns(false)
 
-      render
+      I18n.with_locale(:fr) { render }
 
       expect(rendered).to have_selector('html[lang="fr"]')
     end
