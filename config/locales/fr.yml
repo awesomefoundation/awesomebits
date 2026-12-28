@@ -10,6 +10,7 @@ fr:
     inactive: Non-active
     twitter: Twitter
     facebook: Facebook
+    monthly: "Tous les mois"
   flash:
     permissions:
       must-be-admin: Vous devez être administrateur.
@@ -30,6 +31,7 @@ fr:
       cannot: "Ne peut pas accepter l'invitation"
     projects:
       hide-reason-required: Vous devez donner une raison pour masquer un projet
+      error: "Une erreur est survenue lors de l’enregistrement de votre projet"
   flashes:
     failure_when_not_signed_in: Vous devez être connecté.
   layouts:
@@ -48,6 +50,7 @@ fr:
       want_to_help: Participer
       sign-out: Déconnexion
       sign-in: Connexion
+      start_a_chapter: "Créer une branche"
   shared:
     sidebar:
       projects: Projets
@@ -61,6 +64,7 @@ fr:
       view-all-users: Voir tous les utilisateurs
       trustee-resources: Ressources Donateur
       admin: Administrateur
+      project-moderation: "Modération des projets"
   home:
     index:
       title: Rendre l'univers génial, 1.000€ à la fois.
@@ -93,7 +97,7 @@ fr:
       trustees:
         header: Rencontrer les Donateurs
         about: A Propos
-        news: "%{name} News"
+        news: "Actualités de %{name}"
         photo-alt-text: "Photo de %{name}"
       apply-for-grant: Postuler à une bourse
       inactive-chapter: Cette branche n'est actuellement non-active.
@@ -115,6 +119,7 @@ fr:
         id: ID
         votes: Votes
         date: Date
+      past-trustees-filter: "Votes des anciens donateurs"
   funded_projects:
     show:
       edit: Editer le Projet
@@ -126,6 +131,10 @@ fr:
       feed-title: Articles Récents
       prev-project: Projet précédent
       next-project: Le prochain projet
+      view-photos: "Voir les photos"
+    index:
+      all_chapters: "Toutes les branches"
+      reset: "Réinitialiser"
   projects:
     wait-for-uploads-to-complete: "Veuillez attendre la fin du chargement de vos images pour envoyer votre candidature."
     project:
@@ -145,6 +154,11 @@ fr:
       not-answered: Pas répondu
       images: "Images :"
       image: "Image #%{index}"
+      publish-as-winner: "Publier comme projet gagnant"
+      unpublish-as-winner: "Retirer des projets gagnants"
+      add-comment: "Ajouter un commentaire"
+      confirm-delete-comment: "Voulez-vous vraiment supprimer ce commentaire ?"
+      delete-comment: "Supprimer le commentaire"
     hide_form:
       hide: Masquer
       unhide: Montrer
@@ -160,6 +174,11 @@ fr:
       apply: Envoyer
     success:
       title: Merci pour votre candidature !
+      description: "Nous avons hâte d’examiner votre candidature auprès de la branche %{chapter}."
+      explore-projects: "Découvrir d’autres projets Awesome"
+      share-on-twitter: "Partager sur Twitter"
+      share-on-facebook: "Partager sur Facebook"
+      i-just-applied-tweet: "Je viens de postuler à une bourse de %{twitter} !"
     form:
       prompt: "- Sélectionner -"
       continue: "Continuer vers le formulaire de candidature"
@@ -177,14 +196,23 @@ fr:
       short-list-filter: Ma short-list
       funded-filter: Gagnants seulement
       title:
-        one: "%{count} Projet pour %{name}"
-        other: "%{count} Projets pour %{name}"
+        one: "%{count} projet pour %{name}"
+        other: "%{count} projets pour %{name}"
       csv: CSV
       markdown: Markdown
       export-projects: Exporter le filtre
       export-all-projects: Exporter les résultats filtrés de toutes les branches
+      review-now: "Examiner maintenant"
+      held-for-review:
+        one: "%{count} projet en attente de modération"
+        other: "%{count} projets en attente de modération"
     show:
       back-to: 'Retour à <a href="%{url}">%{name}</a>'
+    moderation:
+      spam: "Spam"
+      not-spam: "Pas du spam"
+      undo: "Annuler"
+      spam-signals: "Indices de spam : %{signals}"
   emails:
     invitation:
       subject: "Vous avez été invité à rejoindre la branche %{name} de l'Awesome Foundation !"
@@ -272,6 +300,8 @@ fr:
         use_for_money: Comment utiliserez-vous l'argent ?
         funded_on: Financé le
         funded_description: Description du projet financé
+        photos:
+          caption: "Ajouter une légende (facultatif)"
       chapter:
         name: Nom
         slug: Nom dans l'URL
@@ -299,6 +329,10 @@ fr:
         new_password: Nouveau mot de passe
         submit: Envoyer
         user_image: Image Utilisateur
+      invitation:
+        chapter_id: "Sélectionner une branche"
+        password: "Définir un nouveau mot de passe"
+        role_name: "Inviter cette personne en tant que doyen"
     hints:
       project:
         funded_description: Uniquement visible sur la page des projets financés
@@ -310,6 +344,15 @@ fr:
         submission_response_email: Ce texte sera inclu dans les messages de confirmation envoyés à vos candidats
         hide_trustees: Empêcher l'affichage de la liste des donateurs sur la page publique de la branche
         application_intro: "Ce texte apparaîtra en haut de votre formulaire de candidature. Optionnel, limité à 1 000 caractères. Mise en forme : **gras** _italique_ [lien](http://example.com)"
+    placeholders:
+      comment:
+        body: "Saisissez votre commentaire et appuyez sur Entrée pour l’envoyer"
+      project:
+        photos:
+          caption: "Par exemple, le crédit photo ou une brève description de l’image"
+    prompts:
+      invitation:
+        chapter_id: "- Sélectionner -"
   activerecord:
     attributes:
       chapter:
@@ -317,6 +360,11 @@ fr:
         hide_trustees: Masquer les donateurs
         country: Pays
         time_zone: Fuseau horaire
+        twitter_url: "URL du compte Twitter"
+        facebook_url: "URL de la page Facebook"
+        instagram_url: "URL du compte Instagram"
+        blog_url: "URL du blog"
+        application_intro: "Texte d’introduction du formulaire de candidature"
     errors:
       models:
         chapter:
@@ -327,6 +375,12 @@ fr:
           attributes:
             url:
               invalid: n'est pas un lien valide
+            base:
+              spam_detected: "La candidature est incomplète"
+        vote:
+          attributes:
+            chapter_id:
+              invalid_for_user: "n’est pas valide pour cet utilisateur"
   meta:
     description: Rendre l'univers génial, 1.000€ à la fois.
   will_paginate:
@@ -336,3 +390,67 @@ fr:
     submit:
       chapter:
         update: Mettre à jour la branche
+      session:
+        submit: "Se connecter"
+      password_reset:
+        submit: "Enregistrer le mot de passe"
+      password:
+        submit: "Réinitialiser votre mot de passe"
+    label:
+      session:
+        email: "Adresse e-mail"
+        password: "Mot de passe"
+      password_reset:
+        password: "Choisissez un mot de passe"
+      password:
+        email: "Adresse e-mail"
+  moderations:
+    index:
+      viewing-all-moderated: "Tous les projets soumis à modération sont affichés"
+      moderating-projects:
+        one: "%{count} projet en cours de modération"
+        other: "%{count} projets en cours de modération"
+      back-to-approved-projects: "Retour aux projets approuvés"
+      view-all: "tout afficher"
+      view-unmoderated-only: "afficher uniquement les projets à modérer"
+      moderation: "Modération des projets"
+      title:
+        one: "%{count} projet pour %{name}"
+        other: "%{count} projets pour %{name}"
+  passwords:
+    create:
+      description: "Vous recevrez dans quelques minutes un e-mail avec les instructions pour modifier votre mot de passe."
+    edit:
+      description: "Votre mot de passe a été réinitialisé. Choisissez un nouveau mot de passe ci-dessous."
+      title: "Modifier votre mot de passe"
+    new:
+      description: "Saisissez votre adresse e-mail pour recevoir un lien de réinitialisation de votre mot de passe."
+      title: "Réinitialiser votre mot de passe"
+  invitations:
+    new:
+      title: "Inviter un nouveau donateur"
+      invite_to_chapter: "Le donateur sera invité à rejoindre la branche suivante :"
+      invite: "Inviter"
+    create:
+      invitation_sent: "Votre invitation a été envoyée à %{email}."
+  acceptances:
+    new:
+      title: "Accepter l’invitation à devenir donateur"
+      accept: "Accepter"
+    create:
+      success: "Votre compte a bien été créé."
+  winners:
+    edit:
+      title: "Publier un projet gagnant"
+      description: "Ces informations seront publiées sur la page publique du projet gagnant et sur celle de votre branche."
+      save: "Publier le projet gagnant"
+      cancel: "ou revenir sans désigner ce projet comme gagnant"
+    form:
+      chapter_id: "Branche qui finance le projet"
+      name: "Nom du porteur de projet"
+      image-notes: "**Ajoutez au moins une image. Elle apparaîtra sur la page d’accueil avec un lien vers votre projet.** En cas d’erreur, réessayez avec un fichier plus petit."
+      hints:
+        chapter_id: "Vous ne pouvez modifier la branche que si le projet a été soumis à « Any » (n’importe quelle branche)."
+        funded_on: "Quand avez-vous accordé cette bourse ? Vous pouvez indiquer une date antérieure à aujourd’hui. Elle détermine l’ordre des projets sur la page de votre branche et sur la page d’accueil."
+  feed:
+    title: "Awesome Foundation - Projets"
