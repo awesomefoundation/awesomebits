@@ -10,6 +10,7 @@ bg:
     inactive: Неактивен
     twitter: Twitter
     facebook: Facebook
+    monthly: "Всеки месец"
   flash:
     permissions:
       must-be-admin: Трябва да сте админ.
@@ -30,6 +31,7 @@ bg:
       cannot: "Неуспешно приемане на поканата"
     projects:
       hide-reason-required: Трабва да индикирате защо скривате проект
+      error: "Възникна проблем при запазването на проекта"
   flashes:
     failure_when_not_signed_in: Влезте в профила си.
   layouts:
@@ -48,6 +50,7 @@ bg:
       want_to_help: Участвай      
       sign-out: Изход
       sign-in: Вход
+      start_a_chapter: "Започнете Епизод"
   shared:
     sidebar:
       projects: Проекти
@@ -61,6 +64,7 @@ bg:
       view-all-users: Виж всички Потребители
       trustee-resources: Ресурси за Пазители
       admin: Администратор
+      project-moderation: "Модериране на проекти"
   home:
     index:
       title: Спомагаме разпръскването на страхотност из вселената, 1000 лева по 1000 лева.
@@ -115,6 +119,7 @@ bg:
         id: ID
         votes: Гласове
         date: дата
+      past-trustees-filter: "Гласове на бивши Пазители"
   funded_projects:
     show:
       edit: Редактирай проект
@@ -126,6 +131,10 @@ bg:
       feed-title: Последни постове
       prev-project: Предишен проект
       next-project: Следващият проект
+      view-photos: "Виж снимките"
+    index:
+      all_chapters: "Всички Епизоди"
+      reset: "Изчисти филтрите"
   projects:
     wait-for-uploads-to-complete: Моля, изчакайте качването на изображенията да приключи, преди да изпратите кандидатурата.   
     project:
@@ -145,6 +154,11 @@ bg:
       not-answered: Не е отговорено
       images: "Изображения:"
       image: "Изображение #%{index}"
+      publish-as-winner: "Публикувай като победител"
+      unpublish-as-winner: "Отмени публикуването като победител"
+      add-comment: "Добави коментар"
+      confirm-delete-comment: "Наистина ли искаш да изтриеш този коментар?"
+      delete-comment: "Изтрий коментара"
     hide_form:
       hide: Скрий
       unhide: Покажи
@@ -160,6 +174,11 @@ bg:
       apply: Кандидатствай
     success:
       title: Благодарим, че кандидатствахте!
+      description: "Очакваме с нетърпение да разгледаме кандидатурата ви за Епизод „%{chapter}“."
+      explore-projects: "Разгледайте още Awesome проекти"
+      share-on-twitter: "Сподели в Twitter"
+      share-on-facebook: "Сподели във Facebook"
+      i-just-applied-tweet: "Току-що кандидатствах за грант от %{twitter}!"
     form:
       prompt: "- Изберете -"
       continue: "Продължете към формуляра за кандидатстване"
@@ -177,14 +196,23 @@ bg:
       short-list-filter: Моят кратък списък
       funded-filter: Само победители
       title:
-        one: "%{count} Проект за %{name}"
-        other: "%{count} Проекти за %{name}"
+        one: "%{count} проект за %{name}"
+        other: "%{count} проекта за %{name}"
       csv: CSV
       markdown: Markdown
       export-projects: Експортирай Филтрирани
       export-all-projects: Експортирай филтрираните за всички епизоди
+      review-now: "Прегледай сега"
+      held-for-review:
+        one: "%{count} проект очаква преглед"
+        other: "%{count} проекта очакват преглед"
     show:
       back-to: 'Назад към <a href="%{url}">%{name}</a>'
+    moderation:
+      spam: "Спам"
+      not-spam: "Не е спам"
+      undo: "Отмени"
+      spam-signals: "Признаци за спам: %{signals}"
   emails:
     invitation:
       subject: "Поканени сте в%{name} епизод на the Awesome Foundation!"
@@ -205,8 +233,8 @@ bg:
       promote_admin: Повиши
       error_dean_promotion: Повишаване в Декан неуспешно
       error_dean_demotion:  Понижаване на Декан неуспешно
-      error_admin_promotion: Повишаване в Администратор неуспешно
-      error_admin_demotion: Понижаване на Администратнор нешуспешно
+      error_admin_promotion: Неуспешно предоставяне на администраторски права
+      error_admin_demotion: Неуспешно отнемане на администраторски права
       error_removing_user: Възникна грешка при премахване на потребител      
       remove_from_chapter:  Премахни
     edit:
@@ -266,16 +294,18 @@ bg:
         current_photos-html: "Изображения <span>(drag to re-order)</span>"
         new_photos-html: "Качи изображения за твоя проект"
         chapter_id: Изберете за кой Епизод кандидатствате  
-        rss_feed_url: Project RSS feed url
+        rss_feed_url: Адрес на RSS емисията на проекта
         about_me: Кажете ни малко за себе си 
         about_project: Разкажете ни за своя Awesome проект!
         use_for_money: Как ще използвате гранта?
         funded_on: Финансиран на
         funded_description: Описание
+        photos:
+          caption: "Добавете надпис (по избор)"
       chapter:
         name: Име
         slug: Име в URL
-        rss_feed_url: RSS Feed URL
+        rss_feed_url: Адрес на RSS емисията
         description: Описание
         extra_question_1: Допълнителен въпрос 1
         extra_question_2: Допълнителен въпрос 2
@@ -289,13 +319,17 @@ bg:
         last_name: Фамилия
         email: Email
         bio: Bio
-        url: Website URL
-        twitter_username: Twitter username
+        url: Адрес на уебсайта
+        twitter_username: Потребителско име в Twitter
         facebook_url: Facebook URL
         linkedin_url: LinkedIn URL
         new_password: Нова парола
         submit: Изпращане 
         user_image: Снимка на потребителя
+      invitation:
+        chapter_id: "Изберете Епизод"
+        password: "Задайте нова парола"
+        role_name: "Покани този потребител като Декан"
     hints:
       project:
         funded_description: Видимо само на страницата с финансирани проекти
@@ -307,6 +341,15 @@ bg:
         submission_response_email: Този текст ще бъде включен в потвърждаващ имейл, който се изпраща на вашите кандидати  
         hide_trustees: Скрий списък с пазители от главна страница
         application_intro: "Този текст ще се появи в горната част на формуляра за кандидатстване. Незадължително, ограничено до 1 000 знака. Форматиране: **удебелен** _курсив_ [връзка](http://example.com)"
+    placeholders:
+      comment:
+        body: "Напишете коментар и натиснете Enter, за да го изпратите"
+      project:
+        photos:
+          caption: "напр. автор на снимката, кратко описание"
+    prompts:
+      invitation:
+        chapter_id: "- Изберете -"
   activerecord:
     attributes:
       chapter:
@@ -318,6 +361,7 @@ bg:
         hide_trustees: Скрий пазители
         country: Държава
         time_zone: Часова зона
+        application_intro: "Въведение към формуляра за кандидатстване"
     errors:
       models:
         chapter:
@@ -328,6 +372,12 @@ bg:
           attributes:
             url:
               invalid: това не е валиден уебсайт
+            base:
+              spam_detected: "Кандидатурата е непълна"
+        vote:
+          attributes:
+            chapter_id:
+              invalid_for_user: "не е валиден за този потребител"
   meta:
     description: Спомагаме разпръскването на страхотност из вселената, 1000 лева по 1000 лева. .
   feed:
@@ -339,3 +389,65 @@ bg:
     submit:
       chapter:
         update: Ъпдейт за Епизода
+      session:
+        submit: "Вход"
+      password_reset:
+        submit: "Запази паролата"
+      password:
+        submit: "Нулиране на паролата"
+    label:
+      session:
+        email: "Имейл"
+        password: "Парола"
+      password_reset:
+        password: "Изберете парола"
+      password:
+        email: "Имейл"
+  moderations:
+    index:
+      viewing-all-moderated: "Показани са всички проекти за модериране"
+      moderating-projects:
+        one: "За преглед: %{count} проект"
+        other: "За преглед: %{count} проекта"
+      back-to-approved-projects: "Обратно към одобрените проекти"
+      view-all: "покажи всички"
+      view-unmoderated-only: "само непрегледаните"
+      moderation: "Модериране на проекти"
+      title:
+        one: "%{count} проект за %{name}"
+        other: "%{count} проекта за %{name}"
+  passwords:
+    create:
+      description: "До няколко минути ще получите имейл с указания за промяна на паролата."
+    edit:
+      description: "Паролата ви е нулирана. Изберете нова парола по-долу."
+      title: "Промяна на паролата"
+    new:
+      description: "Въведете имейл адреса си, за да получите връзка за нулиране на паролата."
+      title: "Нулиране на паролата"
+  invitations:
+    new:
+      title: "Покани нов Пазител"
+      invite_to_chapter: "Покана за участие в Епизод:"
+      invite: "Покани"
+    create:
+      invitation_sent: "Поканата е изпратена на %{email}."
+  acceptances:
+    new:
+      title: "Приемете поканата да станете Пазител"
+      accept: "Приемам"
+    create:
+      success: "Профилът ви е създаден успешно."
+  winners:
+    edit:
+      title: "Публикуване на печеливш проект"
+      description: "Тази информация ще бъде публикувана на публичните страници на печелившия проект и на вашия Епизод."
+      save: "Публикувай печелившия проект"
+      cancel: "или се върни, без да обявяваш проекта за победител"
+    form:
+      chapter_id: "Финансиращ Епизод"
+      name: "Име на автора на проекта"
+      image-notes: "**Качете поне едно изображение. То ще се показва на началната страница с връзка към проекта ви.** При грешка опитайте отново с по-малък файл."
+      hints:
+        chapter_id: "Можете да промените Епизода само ако при кандидатстването е избрано „Any“ (който и да е Епизод)."
+        funded_on: "Кога отпуснахте гранта? Можете да посочите и минала дата. Тя определя реда на проектите на страницата на Епизода и на началната страница."
